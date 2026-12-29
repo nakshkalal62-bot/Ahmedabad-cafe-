@@ -21,7 +21,7 @@ nav button.active{background:var(--accent);border-color:var(--accent);color:#000
 .grid{max-width:900px;margin:0 auto;padding:10px 20px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .card{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid #2c3039;position:relative}
 .card.featured{border-color:var(--accent)}
-.badge{position:absolute;top:10px;right:10px;background:var(--accent);color:#000;font-size:.7rem;font-weight:bold;padding:4px 10px;border-radius:10px}
+.badge{position:absolute;top:10px;right:10px;background:var(--accent);color:#000;font-size:.7rem;font-weight:bold;padding:4px 10px;border-radius:10px;z-index:2}
 .badge.own{background:#fff}
 .card img{width:100%;height:160px;object-fit:cover;background:#2c3039;display:block}
 .card .body{padding:14px}
@@ -56,7 +56,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:.85rem}
 
 <section class="about">
 <h2>About</h2>
-<p>Ye site Naksh ne banayi hai, Ahmedabad ki jagahon ko dhoondhne ke liye. Follow karo: <a href="https://instagram.com/YOUR_INSTAGRAM" target="_blank">@YOUR_INSTAGRAM</a></p>
+<p>Ye site Naksh ne banayi hai, Ahmedabad ki jagahon ko dhoondhne ke liye. Follow karo: <a href="https://instagram.com/naksh___62" target="_blank">@naksh___62</a></p>
 <p style="margin-top:10px">Apna cafe ya event list karwana hai? Instagram par DM karo.</p>
 </section>
 
@@ -64,19 +64,20 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:.85rem}
 
 <script>
 // Nayi jagah jodne ke liye ek line copy karke badal do.
+// img me photo ka naam likho (GitHub me upload ki hui). Khali chhodo to photo nahi dikhegi.
 // featured:true = upar dikhega Featured ke nishan ke sath (baad me paid listing ke liye).
 // own:true = Hamari apni jagah ka nishan.
 
 const CAFES = [
-{name:"Vince Cafe",area:"Karnavati Club Road, Mumatpura",type:"Hangout",note:"Google par 4.3 rating, 2900 se zyada reviews. Raat 1 baje tak khula. Do logo ka kharcha 200 se 600 rupaye.",img:"",map:"https://maps.google.com/?q=Vince+Cafe+Karnavati+Club+Road+Ahmedabad",featured:false,own:false},
-{name:"Komo by Kaffa",area:"Bodakdev",type:"Aesthetic",note:"Gujarat ke sabse bade cafes me se ek. Rajpath Club ke peeche. Do logo ka kharcha 440 rupaye se shuru.",img:"",map:"https://maps.google.com/?q=Komo+by+Kaffa+Bodakdev+Ahmedabad",featured:false,own:false},
-{name:"Uncle Goons",area:"SBR (Sindhu Bhawan Road)",type:"Dessert",note:"Viral dessert cafe, disco washroom ke liye mashhoor. Brownie aur ice cream.",img:"",map:"https://maps.google.com/?q=Uncle+Goons+SBR+Ahmedabad",featured:false,own:false}
+{name:"Vince Cafe",area:"Karnavati Club Road, Mumatpura",type:"Hangout",note:"Google par 4.3 rating, 2900 se zyada reviews. Raat 1 baje tak khula. Do logo ka kharcha 200 se 600 rupaye.",img:"vince.jpg",map:"https://maps.google.com/?q=Vince+Cafe+Karnavati+Club+Road+Ahmedabad",featured:false,own:false},
+{name:"Komo by Kaffa",area:"Bodakdev",type:"Aesthetic",note:"Gujarat ke sabse bade cafes me se ek. Rajpath Club ke peeche. Do logo ka kharcha 440 rupaye se shuru.",img:"komo.jpg",map:"https://maps.google.com/?q=Komo+by+Kaffa+Bodakdev+Ahmedabad",featured:false,own:false},
+{name:"Uncle Goons",area:"SBR (Sindhu Bhawan Road)",type:"Dessert",note:"Viral dessert cafe, disco washroom ke liye mashhoor. Brownie aur ice cream.",img:"goons.jpg",map:"https://maps.google.com/?q=Uncle+Goons+SBR+Ahmedabad",featured:false,own:false}
 ];
 
 const EVENTS = [];
 
 const STAY = [
-{name:"Hotel RJ Residency",area:"C.G. Road, Navrangpura",type:"Hotel",note:"Hamari apni jagah. C.G. Road par, free WiFi aur parking, 24 ghante front desk.",img:"",map:"https://maps.google.com/?q=Hotel+RJ+Residency+CG+Road+Ahmedabad",featured:false,own:true}
+{name:"Hotel RJ Residency",area:"C.G. Road, Navrangpura",type:"Hotel",note:"Hamari apni jagah. C.G. Road par, free WiFi aur parking, 24 ghante front desk.",img:"rj.jpg",map:"https://maps.google.com/?q=Hotel+RJ+Residency+CG+Road+Ahmedabad",featured:false,own:true}
 ];
 
 let tab = 'cafes';
@@ -110,7 +111,7 @@ function render(){
  box.innerHTML = out.map(d =>
  '<div class="card'+(d.featured?' featured':'')+'">' +
  (d.own ? '<span class="badge own">Hamari apni jagah</span>' : (d.featured ? '<span class="badge">Featured</span>' : '')) +
- (d.img ? '<img src="'+d.img+'" alt="'+d.name+'">' : '<img alt="">') +
+ (d.img ? '<img src="'+d.img+'" alt="'+d.name+'" onerror="this.style.display=\'none\'">' : '') +
  '<div class="body"><span class="tag">'+d.type+'</span>' +
  '<h3>'+d.name+'</h3><p>'+d.area+' - '+d.note+'</p>' +
  '<a href="'+d.map+'" target="_blank">Map me dekho</a></div></div>'
