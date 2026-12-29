@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amdavad Spots - Cafes and Events</title>
+<style>
+:root{--bg:#0f1115;--card:#1a1d24;--accent:#ff7a3d;--text:#f2f2f2;--muted:#9aa0ab}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:var(--bg);color:var(--text)}
+header{padding:40px 20px;text-align:center;background:linear-gradient(135deg,#1a1d24,#2a1a12)}
+header h1{font-size:2rem}
+header h1 span{color:var(--accent)}
+header p{color:var(--muted);margin-top:8px}
+nav{display:flex;justify-content:center;gap:10px;padding:15px;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{background:var(--card);color:var(--text);border:1px solid #2c3039;padding:10px 20px;border-radius:20px;cursor:pointer;font-size:1rem}
+nav button.active{background:var(--accent);border-color:var(--accent);color:#000}
+.tools{max-width:900px;margin:0 auto;padding:10px 20px;display:flex;gap:10px;flex-wrap:wrap}
+.tools input,.tools select{flex:1;min-width:140px;padding:12px;border-radius:10px;border:1px solid #2c3039;background:var(--card);color:var(--text);font-size:1rem}
+.grid{max-width:900px;margin:0 auto;padding:10px 20px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid #2c3039;position:relative}
+.card.featured{border-color:var(--accent)}
+.badge{position:absolute;top:10px;right:10px;background:var(--accent);color:#000;font-size:.7rem;font-weight:bold;padding:4px 10px;border-radius:10px}
+.card img{width:100%;height:160px;object-fit:cover;background:#2c3039}
+.card .body{padding:14px}
+.card h3{margin-bottom:4px}
+.tag{display:inline-block;font-size:.75rem;background:#2c3039;color:var(--accent);padding:3px 10px;border-radius:10px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.9rem;margin-bottom:10px}
+.card a{color:var(--accent);text-decoration:none;font-weight:bold;font-size:.9rem}
+.empty{text-align:center;color:var(--muted);padding:40px}
+section.about{max-width:900px;margin:0 auto;padding:20px;text-align:center;color:var(--muted)}
+section.about a{color:var(--accent)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+<h1>Amdavad <span>Spots</span></h1>
+<p>Ahmedabad ke unique cafes aur events, ek jagah.</p>
+</header>
+
+<nav>
+<button id="tabCafes" class="active" onclick="showTab('cafes')">Cafes</button>
+<button id="tabEvents" onclick="showTab('events')">Events</button>
+</nav>
+
+<div class="tools">
+<input id="search" placeholder="Search naam ya area..." oninput="render()">
+<select id="filter" onchange="render()"><option value="">Sab</option></select>
+</div>
+
+<div class="grid" id="list"></div>
+
+<section class="about">
+<h2>About</h2>
+<p>Ye site Naksh ne banayi hai, Ahmedabad ki best jagahon ko dhoondhne ke liye. Follow karo: <a href="https://instagram.com/YOUR_INSTAGRAM" target="_blank">@YOUR_INSTAGRAM</a></p>
+<p style="margin-top:10px">Apna cafe ya event list karwana hai? Instagram par DM karo.</p>
+</section>
+
+<footer>Made in Ahmedabad</footer>
+
+<script>
+// Yaha apne cafes jodo. Nayi line copy karke badal do.
+// featured:true karoge to wo sabse upar Featured ke nishan ke sath dikhega (baad me paid listing ke liye).
+const CAFES = [
+{name:"Cafe Example One",area:"Satellite",type:"Aesthetic",note:"Yaha apni ek line ki raay likho.",img:"",map:"https://maps.google.com/?q=Cafe+Example+One+Ahmedabad",featured:false},
+{name:"Cafe Example Two",area:"Vastrapur",type:"Budget",note:"Chai aur maggi ke liye mast.",img:"",map:"https://maps.google.com/?q=Cafe+Example+Two+Ahmedabad",featured:false},
+{name:"Cafe Example Three",area:"CG Road",type:"Work friendly",note:"Wifi achha hai, shaant jagah.",img:"",map:"https://maps.google.com/?q=Cafe+Example+Three+Ahmedabad",featured:false}
+];
+
+// Yaha events jodo.
+const EVENTS = [
+{name:"Event Example",area:"Riverfront",type:"Music",note:"Date aur time yaha likho.",img:"",map:"https://maps.google.com/?q=Sabarmati+Riverfront",featured:false}
+];
+
+let tab = 'cafes';
+
+function showTab(t){
+ tab = t;
+ document.getElementById('tabCafes').classList.toggle('active', t==='cafes');
+ document.getElementById('tabEvents').classList.toggle('active', t==='events');
+ document.getElementById('search').value='';
+ fillFilter();
+ render();
+}
+
+function fillFilter(){
+ const data = tab==='cafes'?CAFES:EVENTS;
+ const types = [...new Set(data.map(d=>d.type))];
+ const sel = document.getElementById('filter');
+ sel.innerHTML = '<option value="">Sab</option>' + types.map(t=>'<option>'+t+'</option>').join('');
+}
+
+function render(){
+ const data = tab==='cafes'?CAFES:EVENTS;
+ const q = document.getElementById('search').value.toLowerCase();
+ const f = document.getElementById('filter').value;
+ const out = data
+  .filter(d => (!f || d.type===f) && (d.name+' '+d.area).toLowerCase().includes(q))
+  .sort((a,b) => (b.featured?1:0) - (a.featured?1:0));
+ const box = document.getElementById('list');
+ if(!out.length){ box.innerHTML = '<div class="empty">Kuch nahi mila.</div>'; return; }
+ box.innerHTML = out.map(d =>
+ '<div class="card'+(d.featured?' featured':'')+'">' +
+ (d.featured ? '<span class="badge">Featured</span>' : '') +
+ (d.img ? '<img src="'+d.img+'" alt="'+d.name+'">' : '<img alt="">') +
+ '<div class="body"><span class="tag">'+d.type+'</span>' +
+ '<h3>'+d.name+'</h3><p>'+d.area+' - '+d.note+'</p>' +
+ '<a href="'+d.map+'" target="_blank">Map me dekho</a></div></div>'
+ ).join('');
+}
+
+fillFilter();
+render();
+</script>
+</body>
+</html>
